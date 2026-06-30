@@ -1,0 +1,1 @@
+# Random Scenario Templates for Motlin’s Mod ver. 2.0.0 
