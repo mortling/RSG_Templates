@@ -21,14 +21,14 @@ local t1StacksLootValueModifier = calculations.t1ZoneLootModifier
 local t2StacksLootValueModifier = calculations.t2ZoneLootModifier
 local t3StacksLootValueModifier = calculations.t3ZoneLootModifier
 local t4StacksLootValueModifier = calculations.t4ZoneLootModifier
-local t0StacksMinItemValue = 50
-local t0StacksMaxItemValue = 250
-local t1StacksMinItemValue = 100
-local t1StacksMaxItemValue = 250
-local t2StacksMinItemValue = 200
-local t2StacksMaxItemValue = 400
-local t3StacksMinItemValue = 200
-local t3StacksMaxItemValue = 700
+local t0StacksMinItemValue = 10
+local t0StacksMaxItemValue = 50
+local t1StacksMinItemValue = 20
+local t1StacksMaxItemValue = 50
+local t2StacksMinItemValue = 40
+local t2StacksMaxItemValue = 80
+local t3StacksMinItemValue = 40
+local t3StacksMaxItemValue = 140
 local t1TownPartyValueModifier = 4
 local t2TownPartyValueModifier = 14
 local t3TownPartyValueModifier = 41
@@ -71,10 +71,10 @@ local t0RewardGold = 100
 local t1RewardGold = 300
 local t2RewardGold = 900
 local t3RewardGold = 2700
-local t0RewardLootValue = 300
-local t1RewardLootValue = 420
-local t2RewardLootValue = 750
-local t3RewardLootValue = 1200
+local t0RewardLootValue = 60
+local t1RewardLootValue = 84
+local t2RewardLootValue = 150
+local t3RewardLootValue = 240
 local t0RuinsGroupValue = 100
 local t1RuinsGroupValue = 300
 local t2RuinsGroupValue = 900
@@ -106,7 +106,7 @@ template =
 {
     name = "Dynamite",
     description =
-    'Template for 2 opponents. Microplay only. Zones and their connections make a "snake" where both players move from their capitals towards each other. Zones are closed and have strong guards.\nAmount of sources is moderate. Significant quantity of gold can be gained by ambushing ruins. There are no trainers and mercenaries.\nGameplay rewards farming since the overall xp_killed on a map is high. Merchants provide goods up to 600 gold per item.\nPlease avoid exploiting a guard gap defect if such occurs.',
+    'Template for 2 opponents. Microplay only. Zones and their connections make a "snake" where both players move from their capitals towards each other. Zones are closed and have strong guards.\nAmount of sources is moderate. Significant quantity of gold can be gained by ambushing ruins. There are no trainers and mercenaries.\nGameplay rewards farming since the overall xp_killed on a map is high. Merchants provide goods up to 120 gold per item.\nPlease avoid exploiting a guard gap defect if such occurs.',
     minSize = 72,
     maxSize = 72,
     maxPlayers = 2,
@@ -332,11 +332,11 @@ template =
                 t3StacksGeneralValueModifier, reliableRaces, restAndBoost, t3StacksLootValueModifier, t3StacksMinItemValue, t3StacksMaxItemValue),
         }
         -- Guards
-        local firstGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t1StacksGeneralValueModifier, t1StacksLootValueModifier, lessWeaponSourceRaces, talisman, 300, 400)
+        local firstGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t1StacksGeneralValueModifier, t1StacksLootValueModifier, lessWeaponSourceRaces, talisman, 60, 80)
 
-        local secondGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t2StacksGeneralValueModifier, t2StacksLootValueModifier, antiWerevolf, armor, 625, 625)
+        local secondGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t2StacksGeneralValueModifier, t2StacksLootValueModifier, antiWerevolf, armor, 125, 125)
         
-        local thirdGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t3StacksGeneralValueModifier, t3StacksLootValueModifier, reliableRaces, banner, 1000, 1000)
+        local thirdGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t3StacksGeneralValueModifier, t3StacksLootValueModifier, reliableRaces, banner, 200, 200)
 
         -- local fourthGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t4StacksGeneralValueModifier, t4StacksLootValueModifier, dragon, t4GuardLoot, 1001, 3200)
         return

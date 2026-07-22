@@ -27,7 +27,7 @@ return function(calculations)
 		local tlg = {
 			itemTypes = { Item.Armor, Item.TravelItem, Item.PotionPermanent, Item.Weapon },
 			value = giv,
-			itemValue = { min = 445, max = 655 },
+			itemValue = { min = 89, max = 131 },
 			items = {
 				{ id = 'g000ig0006', min = 2, max = 2 },
 				{ id = 'g000ig0001', min = 1, max = 1 },
@@ -63,12 +63,12 @@ return function(calculations)
 		local townPartyLoot = {
 			itemTypes = itemTypesParty,
 			value = garrisonInventoryValueRange,
-			itemValue = { min = 300, max = 500 },
+			itemValue = { min = 60, max = 100 },
 		}
 		local garrisonLoot = {
 			itemTypes = itemTypesGarrison,
 			value = garrisonInventoryValueRange,
-			itemValue = { min = 445, max = 655 },
+			itemValue = { min = 89, max = 131 },
 			items = {
 				{ id = 'g000ig0006', min = 3, max = 3 },
 				{ id = 'g000ig0001', min = 2, max = 2 },
@@ -103,12 +103,12 @@ return function(calculations)
 		local townPartyLoot = {
 			itemTypes = itemTypesParty,
 			value = garrisonInventoryValueRange,
-			itemValue = { min = 501, max = 899 },
+			itemValue = { min = 101, max = 179 },
 		}
 		local garrisonLoot = {
 			itemTypes = itemTypesGarrison,
 			value = garrisonInventoryValueRange,
-			itemValue = { min = 501, max = 899 },
+			itemValue = { min = 101, max = 179 },
 			items = {
 				{ id = 'g000ig0006', min = 3, max = 3 },
 				{ id = 'g000ig0001', min = 3, max = 3 },
@@ -145,12 +145,12 @@ return function(calculations)
 		local townPartyLoot = {
 			itemTypes = itemTypesParty,
 			value = garrisonInventoryValueRange,
-			itemValue = { min = 900, max = 1999 },
+			itemValue = { min = 180, max = 399 },
 		}
 		local garrisonLoot = {
 			itemTypes = itemTypesGarrison,
 			value = garrisonInventoryValueRange,
-			itemValue = { min = 900, max = 1999 },
+			itemValue = { min = 180, max = 399 },
 			items = {
 				{ id = 'g000ig0006', min = 5, max = 5 },
 				{ id = 'g000ig0001', min = 3, max = 3 },

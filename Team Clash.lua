@@ -17,10 +17,10 @@ local t1StacksPartyValueModifier = 3
 local t0StacksLootValueModifier = calculations.t0ZoneLootModifier
 local t1StacksLootValueModifier = calculations.t1ZoneLootModifier
 
-local t0StacksMinItemValue = 50
-local t0StacksMaxItemValue = 250
-local t1StacksMinItemValue = 100
-local t1StacksMaxItemValue = 250
+local t0StacksMinItemValue = 10
+local t0StacksMaxItemValue = 50
+local t1StacksMinItemValue = 20
+local t1StacksMaxItemValue = 50
 
 -- Subraces collections
 local anySubrace = {}
@@ -29,8 +29,8 @@ local lessWeaponSourceRaces = calculations.lessWeaponSource
 local t0RuinsGroupValue = 100
 local t1RuinsGroupValue = 300
 
-local t0RewardLootValue = 300
-local t1RewardLootValue = 420
+local t0RewardLootValue = 60
+local t1RewardLootValue = 84
 
 local t0RewardGold = 100
 local t1RewardGold = 300
@@ -49,37 +49,37 @@ local t0Ruins = {
 }
 
 local t1Ruins1 = {
-	calculations.ruins(t1RewardGold, 450, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 500, { Item.Wand }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 90, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 100, { Item.Wand }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Orb }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 500, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 100, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Scroll }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
 local t1Ruins2 = {
-	calculations.ruins(t1RewardGold, 450, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 90, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 500, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 100, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Talisman }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
 local t1Ruins3 = {
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Orb }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 650, { Item.TravelItem }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 130, { Item.TravelItem }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Armor }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
 local t1Ruins4 = {
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Talisman }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 650, { Item.TravelItem }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 130, { Item.TravelItem }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 500, { Item.Wand }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 100, { Item.Wand }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
 local t1Ruins5 = {
-	calculations.ruins(t1RewardGold, 450, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 90, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Scroll }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 500, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 100, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Talisman }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
@@ -87,9 +87,9 @@ local t1Ruins6 =
 {
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Scroll }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Orb }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 500, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 100, { Item.PotionPermanent }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Armor }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 450, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 90, { Item.PotionBoost }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
 template =
 {

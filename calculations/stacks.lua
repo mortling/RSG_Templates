@@ -46,18 +46,18 @@ return function(calculations)
 			count = c,
 			loot = {
 				value = { min = l, max = l },
-				itemValue = { min = 900, max = 1900 },
+				itemValue = { min = 180, max = 380 },
 				itemTypes = { Item.Armor, Item.Weapon, Item.Jewel, Item.Banner, Item.PotionPermanent, Item.PotionBoost },
 			},
 		}
 	end
 
 	calculations.t2RaceStacks = function(race)
-		local giv = { min = 1350 * 6, max = 1600 * 6 } -- six is a number of stacks
+		local giv = { min = 270 * 6, max = 320 * 6 } -- six is a number of stacks
 		local stackLoot = {
 			itemTypes = { Item.Armor, Item.TravelItem, Item.PotionPermanent, Item.Weapon },
 			value = giv,
-			itemValue = { min = 445, max = 655 },
+			itemValue = { min = 89, max = 131 },
 			items = {
 				{ id = 'g000ig0006', min = 7, max = 7 },
 				{ id = 'g000ig0001', min = 7, max = 7 },

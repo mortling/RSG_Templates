@@ -12,8 +12,8 @@ return {
 	-- Default value of from stack in xp_killed. 100 allows to select usual Wolfs and Orcs as leaders
 	partyStrengthBaseValue = 100,
 
-	-- Default average value of loot that belong to a single party. 50 is the price of the cheapest item in the mod
-	lootBaseValue = 50,
+	-- Default average value of loot that belong to a single party. 10 is the price of the cheapest item in the mod
+	lootBaseValue = 10,
 
 	-- Value modifier for starting zone stacks
 	t0ZoneLootModifier = 2,

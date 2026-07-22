@@ -22,10 +22,10 @@ local t0StacksPartyValueModifier = 1
 local t1StacksPartyValueModifier = 3
 local t2StacksPartyValueModifier = 9
 
-local t0StacksMinItemValue = 50
-local t0StacksMaxItemValue = 250
-local t1StacksMinItemValue = 100
-local t1StacksMaxItemValue = 250
+local t0StacksMinItemValue = 10
+local t0StacksMaxItemValue = 50
+local t1StacksMinItemValue = 20
+local t1StacksMaxItemValue = 50
 
 -- Subrace collections used in this template
 local human = calculations.neutralHuman
@@ -48,8 +48,8 @@ local t2TownItemTypesGarrison = { Item.Weapon, Item.Jewel }
 -- Ruins-specific variables
 local t0RewardGold = 100
 local t1RewardGold = 300
-local t0RewardLootValue = 300
-local t1RewardLootValue = 420
+local t0RewardLootValue = 60
+local t1RewardLootValue = 84
 local t0RuinsGroupValue = 100
 local t1RuinsGroupValue = 300
 
@@ -160,7 +160,7 @@ template =
             t1TownPartyValueModifier, lessWeaponSourceRaces, lessWeaponSourceRaces, t1TownItemTypesParty, t1TownItemTypesGarrison, 1),
         }
 		-- Guards
-        local passageGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t2StacksGeneralValueModifier, t2StacksLootValueModifier, coreRaces, restAndBoost, 300, 400)
+        local passageGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t2StacksGeneralValueModifier, t2StacksLootValueModifier, coreRaces, restAndBoost, 60, 80)
 		return
 		{
 			zones =

@@ -22,10 +22,10 @@ local questTownGarrisonLootItemTypes = { Item.Weapon, Item.Talisman, Item.Banner
 local anySubrace = {}
 local lessWeaponSourceRaces = calculations.lessWeaponSource
 
-local t0StacksMinItemValue = 50
-local t0StacksMaxItemValue = 250
-local t1StacksMinItemValue = 100
-local t1StacksMaxItemValue = 250
+local t0StacksMinItemValue = 10
+local t0StacksMaxItemValue = 50
+local t1StacksMinItemValue = 20
+local t1StacksMaxItemValue = 50
 local t0StacksPartyValueModifier = 1
 local t1StacksPartyValueModifier = 3
 local t0StacksLootValueModifier = calculations.t0ZoneLootModifier
@@ -40,10 +40,10 @@ local t1TownItemTypesGarrison = { Item.PotionPermanent, Item.Talisman, Item.Weap
 
 -- Ruins-specific variables
 local t0RewardGold = 100
-local t0RewardLootValue = 300
+local t0RewardLootValue = 60
 local t0RuinsGroupValue = 100
 local t1RewardGold = 300
-local t1RewardLootValue = 420
+local t1RewardLootValue = 84
 local t1RuinsGroupValue = 300
 
 local t0Ruins = {
@@ -56,13 +56,13 @@ local t1Ruins1 = {
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Wand }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Orb }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 600, { Item.TravelItem }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 120, { Item.TravelItem }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
 local t1Ruins2 = {
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Talisman }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 500, { Item.Banner }, t1RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t1RewardGold, 100, { Item.Banner }, t1RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, 600, { Item.PotionPermanent }, t1RuinsGroupValue,
+	calculations.ruins(t1RewardGold, 120, { Item.PotionPermanent }, t1RuinsGroupValue,
 		lessWeaponSourceRaces),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Armor }, t1RuinsGroupValue, lessWeaponSourceRaces),
 }
@@ -270,13 +270,13 @@ template =
 							lessWeaponSourceRaces),
 						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue,
 							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, 500, { Item.Banner }, t1RuinsGroupValue,
+						calculations.ruins(t1RewardGold, 100, { Item.Banner }, t1RuinsGroupValue,
 							lessWeaponSourceRaces),
 						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Wand }, t1RuinsGroupValue,
 							lessWeaponSourceRaces),
 						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue,
 							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, 600, { Item.PotionPermanent }, t1RuinsGroupValue,
+						calculations.ruins(t1RewardGold, 120, { Item.PotionPermanent }, t1RuinsGroupValue,
 							lessWeaponSourceRaces),
 					},
 					merchants = calculations.getMerchants(mapSize),
@@ -292,41 +292,41 @@ template =
 					from = 0,
 					to = 6,
 					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 1000, 1000)
+						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
 				},
 				{ from = 1, to = 2, guard = {} },
 				{
 					from = 1,
 					to = 6,
 					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 1000, 1000)
+						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
 				},
 				{ from = 2, to = 3, guard = {} },
 				{
 					from = 2,
 					to = 6,
 					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 1000, 1000)
+						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
 				},
 				{ from = 3, to = 4, guard = {} },
 				{
 					from = 3,
 					to = 6,
 					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 1000, 1000)
+						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
 				},
 				{ from = 4, to = 5, guard = {} },
 				{
 					from = 4,
 					to = 6,
 					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 1000, 1000)
+						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
 				},
 				{
 					from = 5,
 					to = 6,
 					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 1000, 1000)
+						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
 				},
 			},
 		}

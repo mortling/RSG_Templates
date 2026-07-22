@@ -14,27 +14,27 @@ local t0StacksPartyValueModifier = 1
 
 local t0StacksLootValueModifier = calculations.t0ZoneLootModifier
 
-local t0StacksMinItemValue = 50
-local t0StacksMaxItemValue = 250
+local t0StacksMinItemValue = 10
+local t0StacksMaxItemValue = 50
 
 local t1StacksGroupsCount = 1
 local t1StacksPartyValueModifier = 1.75
 
 local t1StacksLootValueModifier = calculations.t1ZoneLootModifier
 
-local t1StacksMinItemValue = 100
-local t1StacksMaxItemValue = 250
+local t1StacksMinItemValue = 20
+local t1StacksMaxItemValue = 50
 
 -- Subraces collections
 local anySubrace = {}
 local lessWeaponSourceRaces = calculations.lessWeaponSource
 
 local t0RuinsGroupValue = 75
-local t0RewardLootValue = 300
+local t0RewardLootValue = 60
 local t0RewardGold = 150
 
 local t1RuinsGroupValue = 175
-local t1RewardLootValue = 500
+local t1RewardLootValue = 100
 local t1RewardGold = 250
 
 local restAndValuable = calculations.restAndValuable
@@ -52,7 +52,7 @@ local t0Ruins = {
 	calculations.ruins(t0RewardGold, t0RewardLootValue, { Item.Jewel }, t0RuinsGroupValue, anySubrace),
 }
 local t1Ruins = {
-	calculations.ruins(t1RewardGold, 450, { Item.PotionPermanent }, t1RuinsGroupValue, anySubrace),
+	calculations.ruins(t1RewardGold, 90, { Item.PotionPermanent }, t1RuinsGroupValue, anySubrace),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue, anySubrace),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue, anySubrace),
 	calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Talisman }, t1RuinsGroupValue, anySubrace),
