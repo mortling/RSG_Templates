@@ -2,6 +2,7 @@
 	calculations.capital = function(race, mapSize)
 		local inventory = {}
 		local capital = {
+			gapMask = 5,
 			garrison = {
 				loot = {
 					items = { inventory
@@ -797,6 +798,7 @@
 	calculations.capitalBrawl = function(race)
 		local inventory = {}
 		local capitalBrawl = {
+			gapMask = 5,
 			garrison = {
 				subraceTypes = { calculations.ownerRaceToSubrace(race) },
 				-- 96 is the top value of the xp_killed parameter for a small T2 unit

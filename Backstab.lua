@@ -43,7 +43,7 @@ local t1RuinsGroupValue = 300
 
 local t0Ruins = {
 	calculations.ruins(t0RewardGold, t0RewardLootValue, { Item.TravelItem }, t0RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, t0RewardLootValue, { Item.Jewel }, t0RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t0RewardGold, t0RewardLootValue, { Item.Jewel }, t0RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t0RewardGold, t0RewardLootValue, { Item.Armor }, t0RuinsGroupValue, lessWeaponSourceRaces),
 }
 
@@ -94,7 +94,7 @@ template =
 {
 	name = "Backstab",
 	description =
-	'Three opponents. Open zones, no guards. Low water amount. Neutrals of moderate strenght and a strong city in the central zone. Most of the mana sources are native to the selected races. Stuff in the bags is less valuable than usual. No trainers',
+	'Three opponents. Open zones, no guards. Low water amount. Neutrals of moderate strength and a strong city in the central zone. Most of the mana sources are native to the selected races. Stuff in the bags is less valuable than usual. No trainers',
 	minSize = 96,
 	maxSize = 120,
 	maxPlayers = 3,
@@ -153,6 +153,7 @@ template =
 		}
 		return
 		{
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
 			zones =
 			{
 				{
@@ -280,7 +281,7 @@ template =
 					towns = t1Towns,
 					ruins = t1Ruins2,
 					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[1]),
+					mercenaries = calculations.getT0Mercenaries(mapSize, races[2]),
 					resourceMarkets = { calculations.resourceMarket(), },
 					mines = calculations.t1ZoneMines6(races[1], races[2], races[3]),
 					stacks = t1Stacks,
@@ -331,14 +332,14 @@ template =
 					border = Border.Water,
 				},
 				{
-					-- Neutral zone close to Player #2
+					-- Neutral zone close to Player #3
 					id = 12,
 					type = Zone.Treasure,
 					size = calculations.zoneSize,
 					towns = t1Towns,
 					ruins = t1Ruins5,
 					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[2]),
+					mercenaries = calculations.getT0Mercenaries(mapSize, races[3]),
 					mines = calculations.t1ZoneMines6(races[1], races[2], races[3]),
 					stacks = t1Stacks,
 					bags = calculations.t0ZoneBags(mapSize, zonesCount, bagOccupiedArea * 2),
@@ -366,7 +367,7 @@ template =
 					towns = t1Towns,
 					ruins = t1Ruins1,
 					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[1]),
+					mercenaries = calculations.getT0Mercenaries(mapSize, races[2]),
 					resourceMarkets = { calculations.resourceMarket(), },
 					mines = calculations.t1ZoneMines6(races[1], races[2], races[3]),
 					stacks = t1Stacks,

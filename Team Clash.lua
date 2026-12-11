@@ -95,7 +95,7 @@ template =
 {
 	name = "Team Clash",
 	description =
-	'The comptetition for two teams (2x2). Map is split into 22 areas which are separated by either water or plain (and never mountains). All kinds of objects are present and there are plenty of ruins. Neutrals, ruins and cities are of moderate strenght. Mana and gold sources are relatively limited. Loot is regular.\nAn alliance that controls 13 cities simultaneously should be considered winner.\nZones are placed chaotically, unfortunately.',
+	'Two-team competition (2x2). The map is split into 22 areas, separated by either water or plain (never mountains). All kinds of objects are present, and there are plenty of ruins. Neutrals, ruins and cities are of moderate strength. Mana and gold sources are relatively limited. Loot is regular.\nAn alliance that controls 13 cities simultaneously should be considered the winner.\nZones are placed chaotically, unfortunately',
 	minSize = 120,
 	maxSize = 144,
 	maxPlayers = 4,
@@ -155,6 +155,7 @@ template =
 		}
 		return
 		{
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
 			zones =
 			{
 				{

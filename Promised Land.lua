@@ -69,7 +69,7 @@ template =
 {
 	name = "Promised Land",
 	description =
-	'Symmetric template with 7 zones for three opponents. All disabling items are banned.\nAll zones must touch the center (which is yellow) in order for the map to be proper. Please avoid exploiting of a guard gap defect if such occurs',
+	'Symmetric template with 7 zones for three opponents. All disabling items are banned.\nAll zones must touch the centre (which is yellow) for the map to be proper. Please avoid exploiting a guard gap defect if such occurs',
 	minSize = 72,
 	maxSize = 72,
 	maxPlayers = 3,
@@ -161,158 +161,81 @@ template =
         }
 		-- Guards
         local passageGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t2StacksGeneralValueModifier, t2StacksLootValueModifier, coreRaces, restAndBoost, 60, 80)
+
+		local function startZone(id, race)
+			return {
+				id = id,
+				type = Zone.PlayerStart,
+				size = calculations.zoneSize,
+				race = race,
+				capital = calculations.capital(race, mapSize),
+				stacks = t0Stacks,
+				ruins = t0Ruins,
+				mines = calculations.t0ZoneMines(race),
+				merchants = calculations.getMerchants(mapSize),
+				bags = calculations.t0ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
+				border = Border.Water,
+			}
+		end
+
+		local function betweenZone(id, race, nextRace)
+			return {
+				id = id,
+				type = Zone.Treasure,
+				size = calculations.zoneSize,
+				stacks = t1Stacks,
+				towns = t1Towns,
+				ruins = t1Ruins,
+				mines = calculations.t1ZoneMines7(race, nextRace),
+				merchants = calculations.getMerchants(mapSize),
+				mercenaries = { calculations.neutralMercenaries(), },
+				resourceMarkets = { calculations.resourceMarket(), },
+				trainers = { calculations.trainer() },
+				bags = calculations.t1ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
+				border = Border.Water,
+			}
+		end
+
+		local zones = {}
+		for player = 1, 3 do
+			local nextPlayer = player % 3 + 1
+			local base = (player - 1) * 2
+			zones[#zones + 1] = startZone(base, races[player])
+			zones[#zones + 1] = betweenZone(base + 1, races[player], races[nextPlayer])
+		end
+		zones[#zones + 1] = {
+			-- Central neutral zone
+			id = 6,
+			type = Zone.Treasure,
+			size = calculations.zoneSize,
+			stacks = t1Stacks,
+			towns = {
+				calculations.t2Town(mapSize, zonesCount, stackOccupiedArea,
+				t2TownPartyValueModifier, coreRaces, coreRaces, t2TownItemTypesParty, t2TownItemTypesGarrison, 4),
+			},
+			ruins = t1Ruins,
+			merchants = calculations.getMerchants(mapSize),
+			resourceMarkets = { calculations.resourceMarket(), },
+			border = Border.Closed,
+		}
+
+		-- Ring edges stay ahead of each zone's spoke, and 0→5 stays with zone 0.
+		local connections = {}
+		for i = 0, 5 do
+			if i == 0 then
+				connections[#connections + 1] = { from = 0, to = 1, guard = {} }
+				connections[#connections + 1] = { from = 0, to = 5, guard = {} }
+			elseif i < 5 then
+				connections[#connections + 1] = { from = i, to = i + 1, guard = {} }
+			end
+			connections[#connections + 1] = { from = i, to = 6, guard = passageGuard }
+		end
+
 		return
 		{
-			zones =
-			{
-				{
-					-- Player #1 starting zone
-					id = 0,
-					type = Zone.PlayerStart,
-					size = calculations.zoneSize,
-					race = races[1],
-					capital = calculations.capital(races[1], mapSize),
-					stacks = t0Stacks,
-					ruins = t0Ruins,
-					mines = calculations.t0ZoneMines(races[1]),
-					merchants = calculations.getMerchants(mapSize),
-					bags = calculations.t0ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Neutral zone between Player #1 and Player #2
-					id = 1,
-					type = Zone.Treasure,
-					size = calculations.zoneSize,
-					stacks = t1Stacks,
-					towns = t1Towns,
-					ruins = t1Ruins,
-					mines = calculations.t1ZoneMines7(races[1], races[2]),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = { calculations.neutralMercenaries(), },
-					resourceMarkets = { calculations.resourceMarket(), },
-					trainers = { calculations.trainer() },
-					bags = calculations.t1ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Player #2 starting zone
-					id = 2,
-                    type = Zone.PlayerStart,
-					size = calculations.zoneSize,
-					race = races[2],
-					capital = calculations.capital(races[2], mapSize),
-					stacks = t0Stacks,
-					ruins = t0Ruins,
-					mines = calculations.t0ZoneMines(races[2]),
-					merchants = calculations.getMerchants(mapSize),
-					bags = calculations.t0ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Neutral zone between Player #2 and Player #3
-					id = 3,
-                    type = Zone.Treasure,
-					size = calculations.zoneSize,
-					stacks = t1Stacks,
-					towns = t1Towns,
-					ruins = t1Ruins,
-					mines = calculations.t1ZoneMines7(races[2], races[3]),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = { calculations.neutralMercenaries(), },
-					resourceMarkets = { calculations.resourceMarket(), },
-					trainers = { calculations.trainer() },
-					bags = calculations.t1ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
-					border = Border.Water,
-
-				},
-				{
-					-- Player #3 starting zone
-					id = 4,
-                    type = Zone.PlayerStart,
-					size = calculations.zoneSize,
-					race = races[3],
-					capital = calculations.capital(races[3], mapSize),
-					stacks = t0Stacks,
-					ruins = t0Ruins,
-					mines = calculations.t0ZoneMines(races[3]),
-					merchants = calculations.getMerchants(mapSize),
-					bags = calculations.t0ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
-					border = Border.Water,
-					
-				},
-				{
-					-- Neutral zone between Player #3 and Player #1
-					id = 5,
-					type = Zone.Treasure,
-					size = calculations.zoneSize,
-					stacks = t1Stacks,
-					towns = t1Towns,
-					ruins = t1Ruins,
-					mines = calculations.t1ZoneMines7(races[3], races[1]),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = { calculations.neutralMercenaries(), },
-					resourceMarkets = { calculations.resourceMarket(), },
-					trainers = { calculations.trainer() },
-					bags = calculations.t1ZoneBags(mapSize, 7, calculations.bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Central neutral zone
-					id = 6,
-					type = Zone.Treasure,
-					size = calculations.zoneSize,
-
-					stacks = t1Stacks,
-					towns = {
-						calculations.t2Town(mapSize, zonesCount, stackOccupiedArea,
-						t2TownPartyValueModifier, coreRaces, coreRaces, t2TownItemTypesParty, t2TownItemTypesGarrison, 4),
-					},
-					ruins = t1Ruins,
-					merchants = calculations.getMerchants(mapSize),
-					resourceMarkets = { calculations.resourceMarket(), },
-					border = Border.Close,
-				},
-			},
-			connections =
-			{
-				{ from = 0, to = 1, guard = {} },
-				{ from = 0, to = 5, guard = {} },
-				{
-					from = 0,
-					to = 6,
-					guard = passageGuard,
-				},
-				{ from = 1, to = 2, guard = {} },
-				{
-					from = 1,
-					to = 6,
-					guard = passageGuard,
-				},
-				{ from = 2, to = 3, guard = {} },
-				{
-					from = 2,
-					to = 6,
-					guard = passageGuard,
-				},
-				{ from = 3, to = 4, guard = {} },
-				{
-					from = 3,
-					to = 6,
-					guard = passageGuard,
-				},
-				{ from = 4, to = 5, guard = {} },
-				{
-					from = 4,
-					to = 6,
-					guard = passageGuard,
-				},
-				{
-					from = 5,
-					to = 6,
-					guard = passageGuard,
-				},
-			},
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
+			zones = zones,
+			connections = connections,
 		}
 	end,
 }

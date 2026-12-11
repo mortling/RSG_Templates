@@ -58,7 +58,7 @@ template =
 {
 	name = "Rendezvous",
 	description =
-	'Template with four zones that allows playing on all map sizes, including 48x48. Designed for those who appreciate quick fixtures. The template implies a slightly different approach to gameplay compared to TTMM and TC templates. Recommended timer settings: 420 seconds per turn during the entire game',
+	'Template with 4 zones that allows playing on all map sizes, including 48x48. Designed for those who appreciate quick fixtures. The template suggests a slightly different approach to gameplay than TTMM and TC templates. Recommended timer settings: 420 seconds per turn during the entire game',
 	minSize = 48,
 	maxSize = 48,
 	maxPlayers = 2,
@@ -125,6 +125,7 @@ template =
 		}
 		return
 		{
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
 			zones =
 			{
 				{

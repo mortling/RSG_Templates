@@ -5,7 +5,7 @@ return function(calculations)
 
 	calculations.bagsValue = function(mapSize, zonesCount, bagOccupiedArea)
 		local c = calculations.bagsCount(mapSize, zonesCount, bagOccupiedArea)
-		return calculations.lootBaseValue * c
+		return calculations.lootBaseValue * c * 5 -- expensive heal and revive items require a multiplier
 	end
 
 	calculations.t0ZoneBags = function(mapSize, zonesCount, bagOccupiedArea)
@@ -69,8 +69,7 @@ return function(calculations)
 			},
 			count = calculations.bagsCount(mapSize, zonesCount, bagOccupiedArea),
 		}
-		table.insert(bags.loot.items, calculations.item(calculations.getT1RandomOrbs(), 1, 1))
-		table.insert(bags.loot.items, calculations.item(calculations.getT1RandomTalismans(), 1, 1))
+
 		return bags
 	end
 

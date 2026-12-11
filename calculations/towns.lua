@@ -46,6 +46,7 @@ return function(calculations)
 		return {
 			owner = race,
 			tier = 1,
+			gapMask = 5,
 			garrison = tg,
 		}
 	end
@@ -77,6 +78,7 @@ return function(calculations)
 
 		return {
 			tier = level,
+			gapMask = 5,
 			garrison = {
 				subraceTypes = subracesGarrison,
 				value = garrisonDefendersValue,
@@ -119,6 +121,7 @@ return function(calculations)
 
 		return {
 			tier = level,
+			gapMask = 5,
 			garrison = {
 				subraceTypes = subracesGarrison,
 				value = garrisonDefendersValue,
@@ -161,12 +164,20 @@ return function(calculations)
 
 		return {
 			tier = level,
+			gapMask = 5,
 			garrison = {
 				subraceTypes = subracesGarrison,
 				value = garrisonDefendersValue,
 				loot = garrisonLoot,
 			},
 			stack = {
+				leaderIds = {
+					'g000uu5120', -- provided that subraces include Dragons
+					'g000uu5123',
+					'g000uu5119',
+					'g000uu5121',
+					'g000uu5122'
+				},
 				subraceTypes = subracesParty,
 				value = townPartyValue,
 				loot = townPartyLoot,

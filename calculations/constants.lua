@@ -49,7 +49,7 @@ return {
 	t3ZoneBagsItemsValueModifier = 5.1,
 
 	-- Zone of the given value shall be occupied by at least one bag
-	bagOccupiedArea = 60,
+	bagOccupiedArea = 80,
 
 	-- Value modifier for spells for every mage merchant
 	mageSpellsValueModifier = 16,

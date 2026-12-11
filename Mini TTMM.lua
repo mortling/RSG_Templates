@@ -31,9 +31,9 @@ local anySubrace = {}
 local lessWeaponSourceRaces = calculations.lessWeaponSource
 local antiWerevolf = calculations.antiWerevolf
 
-local t0RunisItemTypes = { { Item.TravelItem }, { Item.Armor }, { Item.Jewel }, { Item.Weapon }, { Item.Orb }, { Item.Talisman } }
+local t0RuinsItemTypes = { { Item.TravelItem }, { Item.Armor }, { Item.Jewel }, { Item.Weapon }, { Item.Orb }, { Item.Talisman } }
 local t1RuinsItemTypes = { { Item.Jewel }, { Item.Weapon }, { Item.Orb }, { Item.Armor } }
-local t2RunisItemTypes = { { Item.Banner }, { Item.Jewel }, { Item.Weapon }, { Item.Armor }, { Item.Jewel }, { Item.Banner } }
+local t2RuinsItemTypes = { { Item.Banner }, { Item.Jewel }, { Item.Weapon }, { Item.Armor }, { Item.Jewel }, { Item.Banner } }
 local restAndValuable = calculations.restAndValuable
 local rest = { Item.PotionHeal, Item.PotionRevive }
 
@@ -49,7 +49,7 @@ template =
 {
 	name = "Mini TTMM",
 	description =
-	'Symmetric template with 5 zones of equal size. No guards between zones, borders are open. No trainers. Neutrals are of moderate power. Zones separator is always water. Essentially, this template is a tiny version of TTMM with a reduced number of zones\nRed zone belongs to the first player. Black — to the second player. Blue is the center. White is dedicated to the first player. Green — to the second',
+	'Symmetric template with 5 zones of equal size. No guards between zones, borders are open. No trainers. Neutrals are of moderate power. Zones separator is always water. Essentially, this template is a tiny version of TTMM with a reduced number of zones\nRed zone belongs to the first player. Black - to the second player. Blue is the center. White is dedicated to the first player. Green - to the second',
 	minSize = 48,
 	maxSize = 48,
 	maxPlayers = 2,
@@ -93,11 +93,12 @@ template =
 		local t2Stacks = {
 			calculations.stacks(mapSize, zonesCount, stackOccupiedArea, t2StacksGroupsCount,
 				t2StacksPartyValueModifier, antiWerevolf, rest, t2StacksLootValueModifier, t2StacksMinItemValue,
-				t2StacksMaxItemValue),
-			calculations.t2ZoneBossStacks(),
+				t2StacksMaxItemValue, calculations.ttmmForbiddenIds),
+			calculations.t2ZoneBossStacks(calculations.ttmmBossForbiddenIds),
 		}
 		return
 		{
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
 			zones =
 			{
 				{
@@ -108,7 +109,7 @@ template =
 					race = races[1],
 					capital = calculations.capital(races[1], mapSize),
 					stacks = t0Stacks,
-					ruins = calculations.getRuins(mapSize, 100, 60, t0RunisItemTypes, 100, anySubrace),
+					ruins = calculations.getRuins(mapSize, 100, 60, t0RuinsItemTypes, 100, anySubrace),
 					mines = calculations.t0ZoneMines(races[1]),
 					merchants = calculations.getMerchants(mapSize),
 					mercenaries = calculations.getT0Mercenaries(mapSize, races[1]),
@@ -137,7 +138,7 @@ template =
 					size = zoneSize,
 					stacks = t2Stacks,
 					towns = t2Towns,
-					ruins = calculations.getRuins(mapSize, 900, 150, t2RunisItemTypes, 900, antiWerevolf),
+					ruins = calculations.getRuins(mapSize, 900, 150, t2RuinsItemTypes, 900, antiWerevolf),
 					mines = calculations.t2ZoneMines(),
 					merchants = calculations.getMerchants(mapSize),
 					bags = calculations.t2ZoneBags(mapSize, 5, bagOccupiedArea),
@@ -166,7 +167,7 @@ template =
 					race = races[2],
 					capital = calculations.capital(races[2], mapSize),
 					stacks = t0Stacks,
-					ruins = calculations.getRuins(mapSize, 100, 60, t0RunisItemTypes, 100, anySubrace),
+					ruins = calculations.getRuins(mapSize, 100, 60, t0RuinsItemTypes, 100, anySubrace),
 					mines = calculations.t0ZoneMines(races[2]),
 					merchants = calculations.getMerchants(mapSize),
 					mercenaries = calculations.getT0Mercenaries(mapSize, races[2]),

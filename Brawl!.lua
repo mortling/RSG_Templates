@@ -7,7 +7,7 @@ template =
 {
 	name = "Brawl!",
 	description =
-	'Each player controls six stacks with T2 units led by T1 leaders. A player who controls both towns is a winner.\nNeutrals, ruins, mages, mercenaries, mines, bags are absent.\nRecommended timer settings:\n- Force turn mode: Enabled\n- Animation pause: On\n- Combat pause: Off\n- On elapse: End day: On, Retreat: On\n - Reset extra time: Off\n- Timetable: 1 - 1500, 2 - 10',
+	'Each player controls six stacks with T2 units led by T1 leaders. A player who controls both towns is a winner.\nNeutrals, ruins, mages, mercenaries, mines, and bags are absent.\nRecommended timer settings:\n- Force turn mode: Enabled\n- Animation pause: On\n- Combat pause: Off\n- On elapse: End day: On, Retreat: On\n - Reset extra time: Off\n- Timetable: 1 - 1500, 2 - 10',
 	minSize = 48,
 	maxSize = 48,
 	maxPlayers = 2,
@@ -132,6 +132,7 @@ template =
 	getContents = function(races, mapSize)
 		return
 		{
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
 			zones =
 			{
 				{

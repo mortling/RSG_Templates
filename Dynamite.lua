@@ -4,7 +4,7 @@ require "calculations"
 require "Bans.Wands_Ban_List"
 
 local stackOccupiedArea = 49
-local zonesCount = 9
+local zonesCount = 7
 -- Modifiers and counters
 local t0StacksGroupsCount = 3
 local t1StacksGroupsCount = 1
@@ -106,7 +106,7 @@ template =
 {
     name = "Dynamite",
     description =
-    'Template for 2 opponents. Microplay only. Zones and their connections make a "snake" where both players move from their capitals towards each other. Zones are closed and have strong guards.\nAmount of sources is moderate. Significant quantity of gold can be gained by ambushing ruins. There are no trainers and mercenaries.\nGameplay rewards farming since the overall xp_killed on a map is high. Merchants provide goods up to 120 gold per item.\nPlease avoid exploiting a guard gap defect if such occurs.',
+    'Template for 2 opponents. Microplay only. Zones and their connections make a "snake" where both players move from their capitals towards each other. Zones are closed and heavily guarded.\nSource availability is moderate. A significant quantity of gold can be gained by ambushing ruins. There are no trainers and mercenaries.\nGameplay rewards farming since the overall xp_killed on a map is high. Merchants provide goods up to 120 gold per item.\nPlease avoid exploiting a guard gap defect if such occurs',
     minSize = 72,
     maxSize = 72,
     maxPlayers = 2,
@@ -339,120 +339,94 @@ template =
         local thirdGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t3StacksGeneralValueModifier, t3StacksLootValueModifier, reliableRaces, banner, 200, 200)
 
         -- local fourthGuard = calculations.guard(mapSize, zonesCount, stackOccupiedArea, t4StacksGeneralValueModifier, t4StacksLootValueModifier, dragon, t4GuardLoot, 1001, 3200)
+
+        local function sideZones(race, startId, t1Id, t2Id)
+            local startZone = {
+                id = startId,
+                type = Zone.PlayerStart,
+                size = calculations.zoneSize * 0.75,
+                race = race,
+                capital = calculations.capital(race, mapSize),
+                stacks = t0Stacks,
+                ruins = t0Ruins,
+                merchants = calculations.getMerchants(mapSize),
+                mines = calculations.t0ZoneMines1(race),
+                bags = calculations.t0ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
+                border = Border.Closed,
+            }
+            local t1Zone = {
+                id = t1Id,
+                type = Zone.Treasure,
+                size = calculations.zoneSize,
+                stacks = t1Stacks,
+                towns = t1Towns,
+                ruins = t1Ruins,
+                mines = calculations.t1ZoneMines(race, 2),
+                merchants = calculations.getMerchants(mapSize),
+                resourceMarkets = { calculations.resourceMarket(), },
+                bags = calculations.t1ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
+                border = Border.Closed,
+            }
+            local t2Zone = {
+                id = t2Id,
+                type = Zone.Treasure,
+                size = calculations.zoneSize,
+                stacks = t2Stacks,
+                towns = t2Towns,
+                ruins = t2Ruins,
+                mines = calculations.t2ZoneMines2(race),
+                merchants = calculations.getMerchants(mapSize, 1),
+                resourceMarkets = { calculations.resourceMarket(), },
+                mages = calculations.getMages(mapSize),
+                bags = calculations.t2ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
+                border = Border.Closed,
+            }
+            return startZone, t1Zone, t2Zone
+        end
+
+        local firstStart, firstT1, firstT2 = sideZones(races[1], 0, 1, 2)
+        local secondStart, secondT1, secondT2 = sideZones(races[2], 6, 5, 4)
+        local zones = {
+            firstStart,
+            firstT1,
+            firstT2,
+            {
+                -- central zone
+                id = 3,
+                type = Zone.Treasure,
+                size = calculations.zoneSize * 2,
+                stacks = t3Stacks,
+                towns = t3Towns,
+                ruins = t3Ruins,
+                mines = calculations.t2ZoneMines(),
+                merchants = calculations.getMerchants(mapSize, 1),
+                resourceMarkets = { calculations.resourceMarket(), },
+                bags = calculations.t3ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
+                border = Border.Closed,
+            },
+            secondT2,
+            secondT1,
+            secondStart,
+        }
+
+        local guards = { firstGuard, secondGuard, thirdGuard, thirdGuard, secondGuard, firstGuard }
+        local connections = {}
+        for i = 0, 5 do
+            connections[#connections + 1] = { from = i, to = i + 1, guard = guards[i + 1] }
+        end
+
         return
         {
-            zones =
-            {
+            forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
+            -- Allow hiring racial units of tier 2+ when the required upgrade building exists
+            scenarioVariables = {
                 {
-                    -- Player #1 starting zone
-                    id = 0,
-                    type = Zone.PlayerStart,
-                    size = calculations.zoneSize * 0.75,
-                    race = races[1],
-                    capital = calculations.capital(races[1], mapSize),
-                    stacks = t0Stacks,
-                    ruins = t0Ruins,
-                    merchants = calculations.getMerchants(mapSize),
-                    mines = calculations.t0ZoneMines1(races[1]),
-                    bags = calculations.t0ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
-                    border = Border.Closed,
-                },
-                {
-                    -- t1 neutral zone close to Player #1
-                    id = 1,
-                    type = Zone.Treasure,
-                    size = calculations.zoneSize,
-                    stacks = t1Stacks,
-                    towns = t1Towns,
-                    ruins = t1Ruins,
-                    mines = calculations.t1ZoneMines(races[1], 2),
-                    merchants = calculations.getMerchants(mapSize),
-                    resourceMarkets = { calculations.resourceMarket(), },
-                    bags = calculations.t1ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
-                    border = Border.Closed,
-                },
-                {
-                    -- t2 neutral zone close to Player #1
-                    id = 2,
-                    type = Zone.Treasure,
-                    size = calculations.zoneSize,
-                    stacks = t2Stacks,
-                    towns = t2Towns,
-                    ruins = t2Ruins,
-                    mines = calculations.t2ZoneMines2(races[1]),
-                    merchants = calculations.getMerchants(mapSize, 1),
-                    resourceMarkets = { calculations.resourceMarket(), },
-                    mages = calculations.getMages(mapSize),
-                    bags = calculations.t2ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
-                    border = Border.Closed,
-                },
-                {
-                    -- central zone
-                    id = 3,
-                    type = Zone.Treasure,
-                    size = calculations.zoneSize * 2,
-                    stacks = t3Stacks,
-                    towns = t3Towns,
-                    ruins = t3Ruins,
-                    mines = calculations.t2ZoneMines(),
-                    merchants = calculations.getMerchants(mapSize, 1),
-                    resourceMarkets = { calculations.resourceMarket(), },
-                    bags = calculations.t3ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
-                    border = Border.Closed,
-                },
-                {
-                    -- t2 neutral zone close to Player #2
-                    id = 4,
-                    type = Zone.Treasure,
-                    size = calculations.zoneSize,
-                    stacks = t2Stacks,
-                    towns = t2Towns,
-                    ruins = t2Ruins,
-                    mines = calculations.t2ZoneMines2(races[2]),
-                    merchants = calculations.getMerchants(mapSize, 1),
-                    resourceMarkets = { calculations.resourceMarket(), },
-                    mages = calculations.getMages(mapSize),
-                    bags = calculations.t2ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
-                    border = Border.Closed,
-                },
-                {
-                    -- t1 neutral zone close to Player #2
-                    id = 5,
-                    type = Zone.Treasure,
-                    size = calculations.zoneSize,
-                    stacks = t1Stacks,
-                    towns = t1Towns,
-                    ruins = t1Ruins,
-                    mines = calculations.t1ZoneMines(races[2], 2),
-                    merchants = calculations.getMerchants(mapSize),
-                    resourceMarkets = { calculations.resourceMarket(), },
-                    bags = calculations.t1ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
-                    border = Border.Closed,
-                },
-                {
-                    -- Player #2 starting zone
-                    id = 6,
-                    type = Zone.PlayerStart,
-                    size = calculations.zoneSize * 0.75,
-                    race = races[2],
-                    capital = calculations.capital(races[2], mapSize),
-                    stacks = t0Stacks,
-                    ruins = t0Ruins,
-                    merchants = calculations.getMerchants(mapSize),
-                    mines = calculations.t0ZoneMines1(races[2]),
-                    bags = calculations.t0ZoneBags(mapSize, zonesCount, calculations.bagOccupiedArea),
-                    border = Border.Closed,
+                    name = 'HIRE_UNIT_TIER_MAX',
+                    value = 5,
                 },
             },
-            connections =
-            {
-                { from = 0, to = 1, guard = firstGuard },
-                { from = 1, to = 2, guard = secondGuard },
-                { from = 2, to = 3, guard = thirdGuard },
-                { from = 3, to = 4, guard = thirdGuard },
-                { from = 4, to = 5, guard = secondGuard },
-                { from = 5, to = 6, guard = firstGuard },
-            },
+            zones = zones,
+            connections = connections,
         }
     end,
 }

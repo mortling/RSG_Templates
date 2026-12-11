@@ -1,24 +1,24 @@
 local ORBS_T1 = {
-	-- value ~100-150
+	-- value ≈30-30
 	'g000ig9016', 'g000ig9035', 'g000ig9037', 'g000ig9048', 'g000ig9014',
 	'g000ig9007', 'g000ig9046', 'g000ig9049', 'g000ig9069',
 }
 
 local TALISMANS_T1 = {
-	-- value ~150-225
+	-- value ≈30-45
 	'g000ig9107', 'g000ig9117', 'g000ig9116', 'g000ig9114', 'g000ig9173',
 	'g000ig9174', 'g000ig9176', 'g000ig9175', 'g000ig9177',
 }
 
 local SCROLLS_T1 = {
 	-- some T1 scrolls
-	'g000ig5045', 'g000ig5030', 'g000ig5036', 'g000ig5009', 'g000ig5007',
+	'g000ig5045', 'g000ig5030', 'g000ig5119', 'g000ig5110', 'g000ig5009', 'g000ig5007',
 	'g000ig5013', 'g000ig5122', 'g000ig5121', 'g000ig5052', 'g000ig5003',
 	'g000ig5064', 'g000ig5101', 'g000ig5068',
 }
 
 local ORBS_T2 = {
-	-- value ~250-450 (kept as-is, including original casing)
+	-- value ≈50-90 (kept as-is, including original casing)
 	'G000IG9062', 'G000IG9063', 'G000IG9023', 'G000IG9002', 'G000IG9009',
 	'G000IG9025', 'G000IG9031', 'G000IG9005', 'G000IG9027', 'G000IG9003',
 	'G000IG9029', 'G000IG9006', 'G000IG9030', 'G000IG9032', 'G000IG9010',

@@ -48,7 +48,7 @@ local t1RuinsGroupValue = 300
 
 local t0Ruins = {
 	calculations.ruins(t0RewardGold, t0RewardLootValue, { Item.TravelItem }, t0RuinsGroupValue, lessWeaponSourceRaces),
-	calculations.ruins(t1RewardGold, t0RewardLootValue, { Item.Jewel }, t0RuinsGroupValue, lessWeaponSourceRaces),
+	calculations.ruins(t0RewardGold, t0RewardLootValue, { Item.Jewel }, t0RuinsGroupValue, lessWeaponSourceRaces),
 	calculations.ruins(t0RewardGold, t0RewardLootValue, { Item.Armor }, t0RuinsGroupValue, lessWeaponSourceRaces),
 }
 
@@ -71,13 +71,13 @@ template =
 {
 	name = "El Dorado",
 	description =
-	'Symmetric template with 7 zones. The conquest of the center is the primary goal for both rivals -- a player who captures the main city and holds it to the next turn should be considered a winner. The central zone is closed and has extremely strong guards. All other zones have no guards and their borders are open (water). No trainers. Neutrals and ruins are of moderate power (including those in the central zone), their density varies. All disabling items are banned.\nAll zones must touch the center (which is yellow) in order for the map to be proper. Please avoid exploiting of a guard gap defect if such occurs',
+	'Symmetric template with 7 zones. The central zone is closed and has extremely strong guards. All other zones have no guards, and their borders are open (water). No trainers. Neutrals and ruins are of moderate power (including those in the central zone); their density varies. All disabling items are banned.\nAll zones must touch the centre (which is yellow) for the map to be proper. Please avoid exploiting a guard gap defect if such occurs',
 	minSize = 72,
 	maxSize = 72,
 	maxPlayers = 2,
 	roads = 60,
 	startingGold = 700,
-	startingNativeMana = 900,
+	startingNativeMana = 600,
 	forest = 10,
 	forbiddenUnits = {
 		-- Too strong dragons
@@ -152,183 +152,105 @@ template =
 				t1StacksPartyValueModifier, lessWeaponSourceRaces, rest, t1StacksLootValueModifier,
 				t1StacksMinItemValue, t1StacksMaxItemValue),
 		}
+
+		local function startZone(id, race)
+			return {
+				id = id,
+				type = Zone.PlayerStart,
+				size = zoneSize * 0.75,
+				race = race,
+				capital = calculations.capital(race, mapSize),
+				stacks = t0Stacks,
+				ruins = t0Ruins,
+				mines = calculations.t0ZoneMines(race),
+				merchants = calculations.getMerchants(mapSize),
+				mercenaries = calculations.getT0Mercenaries(mapSize, race),
+				bags = calculations.t0ZoneBags(mapSize, zonesCount, bagOccupiedArea),
+				border = Border.Water,
+			}
+		end
+
+		local function t1Zone(id, race, ruins)
+			return {
+				id = id,
+				type = Zone.Treasure,
+				size = zoneSize,
+				stacks = t1Stacks,
+				towns = t1Towns,
+				ruins = ruins,
+				mines = calculations.t1ZoneMines(race, 2),
+				merchants = calculations.getMerchants(mapSize),
+				mercenaries = calculations.getT0Mercenaries(mapSize, race),
+				resourceMarkets = { calculations.resourceMarket(), },
+				mages = calculations.getMages(mapSize),
+				bags = calculations.t1ZoneBags(mapSize, zonesCount, bagOccupiedArea),
+				border = Border.Water,
+			}
+		end
+
+		local function spokeGuard()
+			return calculations.guard(mapSize, zonesCount, stackOccupiedArea,
+				guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
+		end
+
+		local zones = {
+			startZone(0, races[1]),
+			t1Zone(1, races[1], t1Ruins1),
+			t1Zone(2, races[2], t1Ruins1),
+			startZone(3, races[2]),
+			t1Zone(4, races[2], t1Ruins2),
+			t1Zone(5, races[1], t1Ruins2),
+			{
+				-- Central neutral zone
+				-- Tier 1 stacks, ruins and bags are selected intentionally
+				id = 6,
+				type = Zone.Treasure,
+				size = zoneSize,
+				stacks = t1Stacks,
+				towns = {
+					calculations.t3Town(mapSize, zonesCount, stackOccupiedArea * 1.25,
+						36, { Subrace.NeutralDragon, Subrace.Human, Subrace.Heretic, Subrace.Elf, Subrace.Dwarf },
+						{ Subrace.NeutralElf }, questTownPartyLootItemTypes, questTownGarrisonLootItemTypes, 5),
+				},
+				ruins = {
+					calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Talisman }, t1RuinsGroupValue,
+						lessWeaponSourceRaces),
+					calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Armor }, t1RuinsGroupValue,
+						lessWeaponSourceRaces),
+					calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue,
+						lessWeaponSourceRaces),
+					calculations.ruins(t1RewardGold, 100, { Item.Banner }, t1RuinsGroupValue,
+						lessWeaponSourceRaces),
+					calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Wand }, t1RuinsGroupValue,
+						lessWeaponSourceRaces),
+					calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue,
+						lessWeaponSourceRaces),
+					calculations.ruins(t1RewardGold, 120, { Item.PotionPermanent }, t1RuinsGroupValue,
+						lessWeaponSourceRaces),
+				},
+				merchants = calculations.getMerchants(mapSize),
+				bags = calculations.t1ZoneBags(mapSize, zonesCount, bagOccupiedArea),
+				border = Border.Closed,
+			},
+		}
+
+		-- Ring edges stay ahead of each zone's spoke, and 0→5 stays with zone 0.
+		local connections = {}
+		for i = 0, 5 do
+			if i == 0 then
+				connections[#connections + 1] = { from = 0, to = 1, guard = {} }
+				connections[#connections + 1] = { from = 0, to = 5, guard = {} }
+			elseif i < 5 then
+				connections[#connections + 1] = { from = i, to = i + 1, guard = {} }
+			end
+			connections[#connections + 1] = { from = i, to = 6, guard = spokeGuard() }
+		end
+
 		return
 		{
-			zones =
-			{
-				{
-					-- Player #1 starting zone
-					id = 0,
-					type = Zone.PlayerStart,
-					size = zoneSize * 0.75,
-					race = races[1],
-					capital = calculations.capital(races[1], mapSize),
-					stacks = t0Stacks,
-					ruins = t0Ruins,
-					mines = calculations.t0ZoneMines(races[1]),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[1]),
-					bags = calculations.t0ZoneBags(mapSize, zonesCount, bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Neutral zone close to the Player #1
-					id = 1,
-					type = Zone.Treasure,
-					size = zoneSize,
-					stacks = t1Stacks,
-					towns = t1Towns,
-					ruins = t1Ruins1,
-					mines = calculations.t1ZoneMines(races[1], 2),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[1]),
-					resourceMarkets = { calculations.resourceMarket(), },
-					mages = calculations.getMages(mapSize),
-					bags = calculations.t1ZoneBags(mapSize, zonesCount, bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Neutral zone close to the Player #2
-					id = 2,
-					type = Zone.Treasure,
-					size = zoneSize,
-					stacks = t1Stacks,
-					towns = t1Towns,
-					ruins = t1Ruins1,
-					mines = calculations.t1ZoneMines(races[2], 2),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[2]),
-					resourceMarkets = { calculations.resourceMarket(), },
-					mages = calculations.getMages(mapSize),
-					bags = calculations.t1ZoneBags(mapSize, zonesCount, bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Player #2 starting zone
-					id = 3,
-					type = Zone.PlayerStart,
-					size = zoneSize * 0.75,
-					race = races[2],
-					capital = calculations.capital(races[2], mapSize),
-					stacks = t0Stacks,
-					ruins = t0Ruins,
-					mines = calculations.t0ZoneMines(races[2]),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[2]),
-					bags = calculations.t0ZoneBags(mapSize, zonesCount, bagOccupiedArea),
-					border = Border.Water,
-
-				},
-				{
-					-- Neutral zone close to the Player #2
-					id = 4,
-					type = Zone.Treasure,
-					size = zoneSize,
-					stacks = t1Stacks,
-					towns = t1Towns,
-					ruins = t1Ruins2,
-					mines = calculations.t1ZoneMines(races[2], 2),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[2]),
-					resourceMarkets = { calculations.resourceMarket(), },
-					mages = calculations.getMages(mapSize),
-					bags = calculations.t1ZoneBags(mapSize, zonesCount, bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Neutral zone close to the Player #1
-					id = 5,
-					type = Zone.Treasure,
-					size = zoneSize,
-					stacks = t1Stacks,
-					towns = t1Towns,
-					ruins = t1Ruins2,
-					mines = calculations.t1ZoneMines(races[1], 2),
-					merchants = calculations.getMerchants(mapSize),
-					mercenaries = calculations.getT0Mercenaries(mapSize, races[1]),
-					resourceMarkets = { calculations.resourceMarket(), },
-					mages = calculations.getMages(mapSize),
-					bags = calculations.t1ZoneBags(mapSize, zonesCount, bagOccupiedArea),
-					border = Border.Water,
-				},
-				{
-					-- Central neutral zone
-					-- Tier 1 stacks, ruins and bags are selected intentionally
-					id = 6,
-					type = Zone.Treasure,
-					size = zoneSize,
-					stacks = t1Stacks,
-					towns = {
-						calculations.t3Town(mapSize, zonesCount, stackOccupiedArea * 1.25,
-							36, { Subrace.NeutralDragon, Subrace.Human, Subrace.Heretic, Subrace.Elf, Subrace.Dwarf },
-							{ Subrace.NeutralElf }, questTownPartyLootItemTypes, questTownGarrisonLootItemTypes, 5),
-					},
-					ruins = {
-						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Talisman }, t1RuinsGroupValue,
-							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Armor }, t1RuinsGroupValue,
-							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Weapon }, t1RuinsGroupValue,
-							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, 100, { Item.Banner }, t1RuinsGroupValue,
-							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Wand }, t1RuinsGroupValue,
-							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, t1RewardLootValue, { Item.Jewel }, t1RuinsGroupValue,
-							lessWeaponSourceRaces),
-						calculations.ruins(t1RewardGold, 120, { Item.PotionPermanent }, t1RuinsGroupValue,
-							lessWeaponSourceRaces),
-					},
-					merchants = calculations.getMerchants(mapSize),
-					bags = calculations.t1ZoneBags(mapSize, zonesCount, bagOccupiedArea),
-					border = Border.Close,
-				},
-			},
-			connections =
-			{
-				{ from = 0, to = 1, guard = {} },
-				{ from = 0, to = 5, guard = {} },
-				{
-					from = 0,
-					to = 6,
-					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
-				},
-				{ from = 1, to = 2, guard = {} },
-				{
-					from = 1,
-					to = 6,
-					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
-				},
-				{ from = 2, to = 3, guard = {} },
-				{
-					from = 2,
-					to = 6,
-					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
-				},
-				{ from = 3, to = 4, guard = {} },
-				{
-					from = 3,
-					to = 6,
-					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
-				},
-				{ from = 4, to = 5, guard = {} },
-				{
-					from = 4,
-					to = 6,
-					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
-				},
-				{
-					from = 5,
-					to = 6,
-					guard = calculations.guard(mapSize, zonesCount, stackOccupiedArea,
-						guardGeneralValueModifier, guardLootValueModifier, guardSubraces, guardItemTypes, 200, 200)
-				},
-			},
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
+			zones = zones,
+			connections = connections,
 		}
 	end,
 }

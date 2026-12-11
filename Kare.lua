@@ -69,7 +69,7 @@ template =
 {
 	name = "Kare",
 	description =
-	'The comptetition for 4 players. Map is split into 25 areas which are separated by either water or plain (and never mountains). No trainers. Neutrals, ruins and cities are of low strenght. Sources are extremely limited and there is only such mana kinds that corresponds to the selected races. Loot is modest.\nZones are placed chaotically, unfortunately.',
+	'Four-player competition. The map is split into 25 areas separated by water or plains (never mountains). No trainers. Neutrals, ruins and cities are of low strength. Sources are extremely limited, and there are only such mana kinds that correspond to the selected races. Loot is modest.\nZones are placed chaotically, unfortunately',
 	minSize = 144,
 	maxSize = 144,
 	maxPlayers = 4,
@@ -127,8 +127,22 @@ template =
 				t1StacksPartyValueModifier, anySubrace, restAndValuable, t1StacksLootValueModifier,
 				t1StacksMinItemValue, t1StacksMaxItemValue),
 		}
+		local connections = {}
+		for row = 0, 4 do
+			local base = row * 5
+			for col = 0, 3 do
+				connections[#connections + 1] = { from = base + col, to = base + col + 1, guard = {} }
+			end
+			if row < 4 then
+				for col = 0, 4 do
+					connections[#connections + 1] = { from = base + col, to = base + col + 5, guard = {} }
+				end
+			end
+		end
+
 		return
 		{
+			forbiddenUnits = calculations.mergeForbiddenIfUndead(template.forbiddenUnits, races),
 			zones =
             -- Sequence of zones forms a spiral
 			{
@@ -507,58 +521,7 @@ template =
 					border = Border.Water,
 				},
             },
-			connections =
-			{
-                -- Row 1
-                { from = 0,  to = 1,  guard = {} },
-				{ from = 1,  to = 2,  guard = {} },
-                { from = 2,  to = 3,  guard = {} },
-                { from = 3,  to = 4,  guard = {} },
-                -- From Row 1 to Row 2
-                { from = 0,  to = 5,  guard = {} },
-                { from = 1,  to = 6,  guard = {} },
-                { from = 2,  to = 7,  guard = {} },
-                { from = 3,  to = 8,  guard = {} },
-                { from = 4,  to = 9,  guard = {} },
-                -- Row 2
-                { from = 5,  to = 6,  guard = {} },
-                { from = 6,  to = 7,  guard = {} },
-                { from = 7,  to = 8,  guard = {} },
-				{ from = 8,  to = 9,  guard = {} },
-				-- Row 2 to Row 3
-                { from = 5,  to = 10,  guard = {} },
-                { from = 6,  to = 11,  guard = {} },
-                { from = 7,  to = 12,  guard = {} },
-                { from = 8,  to = 13,  guard = {} },
-                { from = 9,  to = 14,  guard = {} },
-                -- Row 3
-				{ from = 10, to = 11, guard = {} },
-				{ from = 11, to = 12, guard = {} },
-				{ from = 12, to = 13, guard = {} },
-				{ from = 13, to = 14, guard = {} },
-                -- Row 3 to Row 4
-                { from = 10, to = 15, guard = {} },
-                { from = 11, to = 16, guard = {} },
-                { from = 12, to = 17, guard = {} },
-                { from = 13, to = 18, guard = {} },
-                { from = 14, to = 19, guard = {} },
-                -- Row 4
-                { from = 15, to = 16, guard = {} },
-                { from = 16, to = 17, guard = {} },
-                { from = 17, to = 18, guard = {} },
-                { from = 18, to = 19, guard = {} },
-                -- Row 4 to Row 5
-                { from = 15, to = 20, guard = {} },
-                { from = 16, to = 21, guard = {} },
-                { from = 17, to = 22, guard = {} },
-                { from = 18, to = 23, guard = {} },
-                { from = 19, to = 24, guard = {} },
-                -- Row 5
-                { from = 20, to = 21, guard = {} },
-                { from = 21, to = 22, guard = {} },
-                { from = 22, to = 23, guard = {} },
-                { from = 23, to = 24, guard = {} },
-            },
+			connections = connections,
 		}
 	end,
 }

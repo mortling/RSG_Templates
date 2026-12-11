@@ -21,7 +21,7 @@ return function(calculations)
 			},
 		}
 
-		for i = 1, 14 do
+		for i = 1, 7 do
 			table.insert(merchant.goods.items, calculations.item(calculations.getT1RandomScrolls(), 1, 1))
 		end
 		table.insert(merchant.goods.items, { id = "g000ig0001", min = 5, max = 6 })
